@@ -248,6 +248,79 @@ sudo docker restart nginx-docker
 - [ ] Docker Compose
 
 
+---
+
+## Project 03 — Custom Docker Image Deployment
+
+### Overview
+
+Built and deployed a custom NGINX Docker image on an AWS EC2
+instance, using Git feature branching and SSH tunnelling for
+secure application access.
+
+### Architecture
+
+```mermaid
+flowchart TD
+    A[Mac] --> B[GitHub]
+    B --> C[AWS EC2]
+    C --> D[Docker Image]
+    D --> E[NGINX Container]
+    F[Browser] -->|SSH Tunnel| E
+```
+
+### Dockerfile
+
+```dockerfile
+FROM nginx
+COPY index.html /usr/share/nginx/html/
+```
+
+### Build and Deploy
+
+```bash
+sudo docker build -t portfolio-web:v1 .
+sudo docker run -d --name portfolio-web \
+  -p 127.0.0.1:8081:80 portfolio-web:v1
+```
+
+### Deployment Evidence
+
+#### Custom Docker Image
+
+![Docker Image](screenshots/docker-image-list.png)
+
+#### Running Container
+
+![Running Container](screenshots/docker-container-running.png)
+
+#### HTML Verification
+
+![HTML Verification](screenshots/docker-html-verification.png)
+
+#### Custom Website
+
+![Custom Website](screenshots/docker-custom-website.png)
+
+### Key Skills Demonstrated
+
+- Dockerfile creation and custom image building
+- Image version tagging
+- Container lifecycle management
+- Docker port mapping
+- AWS EC2 deployment
+- SSH local port forwarding
+- HTTP verification and troubleshooting
+- Git feature branching and version control
+
+### Security Considerations
+
+The container was bound to the EC2 loopback interface.
+SSH local port forwarding enabled private application
+access without exposing additional public ports.
+
+
+
 ## Learning Roadmap
 
 - [x] Git and GitHub fundamentals
