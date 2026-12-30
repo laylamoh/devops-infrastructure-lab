@@ -7,3 +7,6 @@ services:
   tester:
     image: alpine
     command: ["sleep", "infinity"]
+
+volumes:
+  app-data:
