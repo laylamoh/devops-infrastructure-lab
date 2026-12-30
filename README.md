@@ -320,6 +320,118 @@ SSH local port forwarding enabled private application
 access without exposing additional public ports.
 
 
+---
+
+## Project 04 — Docker Networking & Container Communication
+
+### Overview
+
+Configured a custom Docker bridge network on AWS EC2, enabling communication between isolated NGINX and Alpine containers using Docker's internal DNS.
+
+### Architecture
+
+```mermaid
+flowchart LR
+    subgraph EC2["AWS EC2 - Ubuntu"]
+        subgraph NET["devops-network"]
+            A["Alpine - test-container"] <-->|HTTP / ICMP| B["NGINX - web-container"]
+        end
+    end
+```
+
+### Technology Stack
+
+| Technology | Purpose |
+| --- | --- |
+| AWS EC2 | Cloud infrastructure |
+| Docker | Container management |
+| NGINX | Web server |
+| Alpine Linux | Network testing |
+| Docker DNS | Container name resolution |
+
+### Deployment Process
+
+- Created a custom Docker bridge network.
+- Connected NGINX and Alpine containers to the network.
+- Inspected network configuration and container IP addresses.
+- Verified connectivity using ping and HTTP requests.
+- Simulated a network failure by disconnecting a container.
+- Restored connectivity without restarting the container.
+
+### Verification
+
+**Container-to-container HTTP communication**
+
+![Docker HTTP Verification](screenshots/docker-network-http-verification.png)
+
+**Network recovery — 0% packet loss**
+
+![Docker Network Recovery](screenshots/docker-network-recovery.png)
+
+### Skills Demonstrated
+
+- Docker networking and internal DNS
+- Container-to-container communication
+- Network inspection and troubleshooting
+- Incident simulation and recovery
+
+---
+
+## Project 05 — Docker Volumes & Persistent Storage
+
+### Overview
+
+Implemented Docker named volumes and bind mounts to demonstrate persistent storage and live website updates without rebuilding container images.
+
+### Architecture
+
+```mermaid
+flowchart TD
+    subgraph EC2["AWS EC2 - Ubuntu"]
+        A["Alpine Container"] -->|Read and Write| B["Named Volume - devops-data"]
+        C["NGINX Container"] -->|Read-only bind mount| D["Host Website Directory"]
+        E["Local HTTP Request - Port 8082"] --> C
+    end
+```
+
+### Technology Stack
+
+| Technology | Purpose |
+| --- | --- |
+| Docker Volumes | Persistent storage |
+| Bind Mounts | Host filesystem integration |
+| Alpine Linux | Data persistence testing |
+| NGINX | Website deployment |
+| AWS EC2 | Cloud infrastructure |
+
+### Deployment Process
+
+- Created and inspected a named Docker volume.
+- Mounted persistent storage into an Alpine container.
+- Created a test file within the mounted volume.
+- Replaced the container and verified data persistence.
+- Deployed an NGINX website using a read-only bind mount.
+- Updated the website directly on the host without rebuilding or restarting NGINX.
+
+### Verification
+
+**Persistent data recovered in a new container**
+
+![Docker Volume Persistence](screenshots/docker-volume-persistence.png)
+
+**Live website update using bind mounts**
+
+![Docker Bind Mount Verification](screenshots/docker-bind-mount-verification.png)
+
+### Skills Demonstrated
+
+- Persistent container storage
+- Named volumes and bind mounts
+- Container lifecycle management
+- Read-only filesystem mounts
+- Live application content updates
+
+
 
 ## Learning Roadmap
 
@@ -327,7 +439,7 @@ access without exposing additional public ports.
 - [x] Linux fundamentals
 - [x] Networking fundamentals
 - [x] AWS EC2 deployment
-- [ ] Docker
+- [x] Docker
 - [ ] Docker Compose
 - [ ] GitHub Actions
 - [ ] Terraform
