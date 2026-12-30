@@ -432,6 +432,111 @@ flowchart TD
 - Live application content updates
 
 
+---
+
+## Project 06 — Docker Compose & Multi-Container Deployment
+
+### Overview
+
+Deployed a multi-container application on AWS EC2 using Docker Compose, integrating declarative YAML configuration, automated container networking, persistent storage and Git-based deployment.
+
+### Architecture
+
+```mermaid
+flowchart TD
+    MAC["Local Mac - VS Code"] -->|Git Push| GH["GitHub"]
+    GH -->|Git Pull| EC2
+
+    subgraph EC2["AWS EC2 - Ubuntu"]
+        HOST["127.0.0.1:8083"]
+
+        subgraph NET["Docker Compose Default Network"]
+            WEB["NGINX - web:80"]
+            TEST["Alpine - tester"]
+            TEST -->|HTTP / Internal DNS| WEB
+        end
+
+        HOST -->|Port Mapping| WEB
+        TEST <-->|/data| VOL[("Named Volume - app-data")]
+    end
+```
+
+### Technology Stack
+
+| Technology | Purpose |
+| --- | --- |
+| AWS EC2 | Cloud infrastructure |
+| Docker Compose V2 | Multi-container management |
+| YAML | Declarative infrastructure configuration |
+| NGINX | Web server |
+| Alpine Linux | Container connectivity testing |
+| Docker DNS | Service name resolution |
+| Docker Volumes | Persistent storage |
+| VS Code | Local configuration development |
+| Git / GitHub | Version control and deployment workflow |
+
+### Deployment Process
+
+- Installed Docker Compose V2 on AWS EC2.
+- Developed the Compose configuration locally using VS Code.
+- Committed and pushed configuration changes to GitHub.
+- Pulled the configuration onto the EC2 instance.
+- Validated the configuration using `docker compose config`.
+- Deployed NGINX and Alpine services using `docker compose up -d`.
+- Verified container communication through Docker's internal DNS.
+- Inspected application logs and practised service lifecycle management.
+- Configured a named volume and mounted it at `/data`.
+- Verified data persistence after removing and recreating the containers.
+
+### Configuration
+
+The complete Docker Compose configuration is available here:
+
+[View compose.yaml](docker-compose-lab/compose.yaml)
+
+### Verification
+
+**Multi-container deployment**
+
+![Docker Compose Deployment](screenshots/docker-compose-deployment.png)
+
+**Running services**
+
+![Docker Compose Services](screenshots/docker-compose-services.png)
+
+**Container-to-container HTTP communication**
+
+![HTTP Verification](screenshots/docker-compose-http-verification.png)
+
+**Application logs and HTTP requests**
+
+![Application Logs](screenshots/docker-compose-logs.png)
+
+**Persistent storage and container recovery**
+
+![Volume Persistence](screenshots/docker-compose-volume-persistence.png)
+
+### Troubleshooting
+
+- Diagnosed VS Code Remote SSH instability using Linux memory statistics and kernel out-of-memory logs.
+- Adopted a local VS Code and Git-based deployment workflow to reduce resource consumption on EC2.
+- Resolved YAML indentation and volume mount configuration errors.
+- Validated corrected infrastructure configuration before redeployment.
+
+### Key Skills Demonstrated
+
+- Declarative infrastructure configuration
+- Multi-container deployment
+- Container networking and service discovery
+- Persistent storage management
+- Application monitoring and troubleshooting
+- Container lifecycle and recovery
+- Git-based infrastructure deployment
+
+### Outcome
+
+Successfully deployed and managed a multi-container application using Docker Compose on AWS EC2. Verified that application data remained available after complete container removal and recreation, demonstrating persistence independent of the container lifecycle.
+
 
 ## Learning Roadmap
 
@@ -440,7 +545,7 @@ flowchart TD
 - [x] Networking fundamentals
 - [x] AWS EC2 deployment
 - [x] Docker
-- [ ] Docker Compose
+- [x] Docker Compose
 - [ ] GitHub Actions
 - [ ] Terraform
 - [ ] Kubernetes
